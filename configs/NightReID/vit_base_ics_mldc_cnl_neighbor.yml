@@ -1,0 +1,69 @@
+MODEL:
+  PRETRAIN_PATH: '/root/TransReID-SSL-main/transreid_pytorch/pretrain_model/vit_base_ics_cfs_lup.pth'
+  PRETRAIN_HW_RATIO: 2
+  DROP_PATH: 0.1
+  DROP_OUT: 0.0
+  ATT_DROP_RATE: 0.0
+  DROPOUT_RATE: 0.0
+  MLDC_TEMPERATURE: 0.9
+  PART_MARGIN: 0.08
+  PART_LOW_THRESH: 0.3
+
+INPUT:
+  SIZE_TRAIN: [256, 128]
+  SIZE_TEST: [256, 128]
+  PROB: 0.5 # random horizontal flip
+  RE_PROB: 0.5 # random erasing
+  PADDING: 10
+  # DDA: dataset-specific RGB statistics (computed on bounding_box_train, [0,1] scale).
+  PIXEL_MEAN: [0.39582, 0.37280, 0.37149]
+  PIXEL_STD: [0.17248, 0.16109, 0.16121]
+  #PIXEL_MEAN: [0.5, 0.5, 0.5]
+  #PIXEL_STD: [0.5, 0.5, 0.5]
+
+DATASETS:
+  NAMES: ('nightreid')
+  ROOT_DIR: ('/root/TransReID-SSL-main/transreid_pytorch/data')
+
+DATALOADER:
+  NUM_INSTANCE: 4
+  NUM_WORKERS: 8
+
+BATCHFORMER:
+  HEADS: 4
+  DROPOUT: 0.3
+  SINGLE_CE_WEIGHT: 0.75
+  AUGMENTED_CE_WEIGHT: 0.5
+
+NEIGHBOR:
+  CANDIDATE_K: 32
+  MAX_NEIGHBORS: 8
+  WARMUP_EPOCHS: 20
+  BLOCK_SIZE: 512
+  QUALITY_MARGIN: 0.06
+
+SOLVER:
+  MAX_EPOCHS: 120
+  BASE_LR: 0.0004
+  WARMUP_EPOCHS: 20
+  IMS_PER_BATCH: 64
+  CHECKPOINT_PERIOD: 120
+  LOG_PERIOD: 50
+  EVAL_PERIOD: 10
+  WEIGHT_DECAY: 1e-4
+  WEIGHT_DECAY_BIAS: 1e-4
+  BIAS_LR_FACTOR: 2
+  MOMENTUM: 0.9
+  MLDC_HEAD_LR_FACTOR: 5.0
+  SEED: 1234
+  CNL_WEIGHT: 0.1
+  CNL_GAMMA: 0.9
+  CNL_TEMPERATURE: 0.05
+  CNL_MOMENTUM: 0.2
+  PART_WEIGHT: 0.25
+
+TEST:
+  IMS_PER_BATCH: 256
+  WEIGHT: '/root/data/MLDC_CNL_NeighborBatchFormer_clean/nightreid_0.06/0.25/dropout0.3/transformer_best.pth'
+
+OUTPUT_DIR: '/root/data/MLDC_CNL_NeighborBatchFormer_clean/nightreid_0.06/0.25/dropout0.3/0.07'

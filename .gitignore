@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+
+data/
+pretrain_model/
+outputs/
+output/
+logs/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+.env
+.env.*

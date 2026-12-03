@@ -1,0 +1,6 @@
+torch>=2.0,<2.6
+torchvision>=0.15,<0.21
+numpy>=1.21,<2
+Pillow>=9
+PyYAML>=6
+yacs==0.1.8

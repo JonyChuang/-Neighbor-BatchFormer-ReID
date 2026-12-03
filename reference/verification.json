@@ -1,0 +1,90 @@
+{
+  "configuration": {
+    "passed": true,
+    "supplied_parameters": 45,
+    "original_parameters": 175,
+    "night600_ce": [
+      2,
+      1
+    ],
+    "nightreid_ce": [
+      0.75,
+      0.5
+    ],
+    "compared_to_actual_metadata_for_both_datasets": true,
+    "fixed_method_policy_verified": true
+  },
+  "initialization": {
+    "passed": true,
+    "state_keys": 193,
+    "exactly_equal": true
+  },
+  "training_equivalence": {
+    "passed": true,
+    "exact_forward_and_loss": true,
+    "gradient_max_abs_error": 7.450580596923828e-08,
+    "gradient_tolerance": {
+      "rtol": 1e-05,
+      "atol": 1e-06
+    },
+    "partial_anchor_bn": true,
+    "cnl_loss_equal": true,
+    "detached_cache": true,
+    "reference": "read-only current server source",
+    "ce_weights": [
+      0.75,
+      0.5
+    ]
+  },
+  "single_image_inference": {
+    "passed": true,
+    "batch_size": 1,
+    "exactly_equal_to_original": true
+  },
+  "warmup_and_amp_skip": {
+    "passed": true
+  },
+  "night600_pipeline": {
+    "passed": true,
+    "classes": 2,
+    "synthetic_metrics_only": true
+  },
+  "nightreid_pipeline": {
+    "passed": true,
+    "classes": 2,
+    "synthetic_metrics_only": true
+  },
+  "optimizer_schedule": {
+    "passed": true,
+    "initial_backbone_lr": 4.000000000000001e-06,
+    "all_epoch_factors_match_server": true
+  },
+  "verified_date": "2026-11-26",
+  "server_records": {
+    "checked": true,
+    "access": "read_only",
+    "dataset": "nightreid",
+    "ce_original": 0.75,
+    "ce_augmented": 0.5,
+    "best_mAP_epoch": 110,
+    "best_rank1_epoch": 120,
+    "complete_protocol": {
+      "training_images": 15514,
+      "training_identities": 500,
+      "num_query": 1394,
+      "num_gallery": 26111
+    }
+  },
+  "configuration_format": {
+    "passed": true,
+    "inline_lists": true,
+    "official_style": true
+  },
+  "release_audit": {
+    "passed": true,
+    "syntax": true,
+    "all_supplied_settings_used": true,
+    "source_dependency_outside_release": false,
+    "python_files": 31
+  }
+}
